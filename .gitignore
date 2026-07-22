@@ -1,0 +1,6 @@
+.env
+.env.*
+*.key
+.falgen-last-response.json
+.DS_Store
+node_modules/
