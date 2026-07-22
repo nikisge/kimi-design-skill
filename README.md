@@ -57,10 +57,17 @@ am Ende mit einem Design-Audit.
 
 ## Credits
 
-Baut auf großartiger Open-Source-Arbeit auf:
-[taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) ·
-[hallmark](https://github.com/Nutlope/hallmark) (MIT) ·
-[scroll-world](https://github.com/oso95/scroll-world) (MIT)
+Dieses Repo enthält nur den Orchestrator und `media-gen`. Die eigentliche Design- und
+Scroll-Kino-Arbeit stammt aus diesen großartigen Open-Source-Projekten (nicht von mir —
+bitte dort Sterne dalassen):
+
+- [taste-skill](https://github.com/Leonxlnx/taste-skill) von Leonxlnx (MIT) — die Anti-Slop-Design-Engine
+- [hallmark](https://github.com/Nutlope/hallmark) von Nutlope (MIT) — Design studieren & auditieren
+- [scroll-world](https://github.com/oso95/scroll-world) von oso95 (MIT) — die komplette
+  Scroll-Kino-Methode (Stills → Kamera-Clips → Scrub-Engine). Im Original mit der Higgsfield
+  CLI beschrieben; `media-gen` macht dieselbe Methode zusätzlich mit fal.ai oder jedem anderen
+  Media-Provider nutzbar (siehe „scroll-world mit JEDEM Media-Provider" in
+  `skills/media-gen/SKILL.md`)
 
 ## Lizenz
 

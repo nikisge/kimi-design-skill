@@ -28,20 +28,29 @@ Kein Backend verfügbar → hochwertige Pexels/Unsplash-Fotos direkt per URL ein
 (Architektur/Abstract/Tech funktionieren gut). Bei Videos: auf CSS/Canvas-Animation ausweichen
 statt schlechte Stock-Loops zu erzwingen.
 
-## scroll-world mit fal.ai (statt Higgsfield CLI)
-Der scroll-world-Skill beschreibt seine Generierungs-Befehle mit der Higgsfield CLI — die
-**Methode** (Stills → Kamera-Clips → frame-identische Übergaben → Scrub-Engine) ist aber
-anbieterunabhängig. So fährst du sie über fal.ai:
-- **Stills**: ein Bild pro Szene via `fal-ai/nano-banana-2`, alle mit derselben Style-Preamble
-  (genau wie im scroll-world-Skill beschrieben).
-- **Kamera-Clips**: Architektur A („continuous forward take") aus dem scroll-world-Skill wählen —
-  sie braucht nur ein **Startbild** pro Leg. Leg 0: Still als `image_url`. Jedes weitere Leg:
-  letzten Frame des vorherigen Clips mit ffmpeg extrahieren
-  (`ffmpeg -sseof -0.15 -i leg_i.mp4 -frames:v 1 leg_i_last.png`) und via `--datauri` als
-  `image_url` übergeben. Seams bleiben frame-identisch → nahtlos.
-- **Architektur B** (Dive + Connector) braucht Start- UND Endframe pro Connector — nur nutzen,
-  wenn der gewählte fal-Endpoint End-Frame-Conditioning anbietet; im Zweifel Architektur A.
-- Alles Weitere (Encoding-Settings, Scrub-Engine, Seam-QA) unverändert aus dem
+## scroll-world mit JEDEM Media-Provider (Higgsfield nativ · fal.ai · andere)
+Der scroll-world-Skill ([oso95/scroll-world](https://github.com/oso95/scroll-world), MIT — nicht
+von uns, dort steht die ganze Methode) beschreibt seine Generierungs-Befehle mit der Higgsfield
+CLI. Die **Methode selbst** (Stills → Kamera-Clips → frame-identische Übergaben → Scrub-Engine)
+ist anbieterunabhängig. Regel:
+
+- **Higgsfield CLI vorhanden** → dem scroll-world-Skill einfach wörtlich folgen (nativer Weg,
+  inkl. Architektur B mit Connectors).
+- **Kein Higgsfield** → derselbe Skill, nur die Generierungs-Schritte über einen anderen
+  Provider. Dafür reicht dieser **Provider-Vertrag** — jeder Anbieter, der ihn erfüllt, kann
+  scroll-world fahren:
+  1. Ein **Bildmodell** für die Szenen-Stills (fal.ai: `fal-ai/nano-banana-2`) — ein Bild pro
+     Szene, alle mit derselben Style-Preamble.
+  2. Ein **Image-to-Video-Modell, das ein Startbild akzeptiert** (fal.ai:
+     `bytedance/seedance-2.0/fast/image-to-video` mit `image_url`) — damit **Architektur A**
+     („continuous forward take") aus dem scroll-world-Skill wählen: Leg 0 startet vom Still,
+     jedes weitere Leg vom **per ffmpeg extrahierten letzten Frame** des vorherigen Clips
+     (`ffmpeg -sseof -0.15 -i leg_i.mp4 -frames:v 1 leg_i_last.png`) — bei fal.ai via
+     `--datauri` als `image_url` übergeben. Seams bleiben frame-identisch → nahtlos.
+  3. **Nur für Architektur B** (Dive + Connector) braucht das Videomodell zusätzlich
+     End-Frame-Conditioning. Bietet der Provider das nicht an → Architektur A nehmen (der
+     Skill empfiehlt sie ohnehin für die meisten Fälle).
+- Alles Weitere (Prompts, Encoding-Settings, Scrub-Engine, Seam-QA) unverändert aus dem
   scroll-world-Skill übernehmen — die Engine ist reines Vanilla-JS und fragt nicht, woher die
   Clips kommen.
 

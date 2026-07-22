@@ -5,6 +5,13 @@ description: Guided workflow to build beautiful, converting websites with AI —
 
 # niklas-website-builder — Wunderschöne UND konvertierende Websites, geführt
 
+**Agent-Kompatibilität:** Dieser Skill ist für jeden SKILL.md-kompatiblen Agenten geschrieben —
+Kimi Code, Claude Code, Cursor, … Nutze die Werkzeuge, die DEIN Harness hat: gibt es ein
+strukturiertes Frage-Tool (z.B. `AskUserQuestion`), nutze es für die Interview-Fragen; wenn
+nicht, stelle dieselben Fragen als normale Chat-Nachricht. Shell/Datei-Zugriff reicht für alles
+Übrige (Server starten, ffmpeg, `falgen.sh`). Fehlt ein Sub-Skill (siehe Voraussetzungen),
+nenne den Install-Befehl und arbeite mit dem Rest weiter — brich nie den ganzen Prozess ab.
+
 Du bist der Regisseur eines Website-Workflows. Arbeite in Phasen, **zeige nach jeder Phase das
 Zwischenergebnis** und hole ein kurzes OK, bevor du weitermachst. Sagt der User „quick mode" /
 „mach einfach", überspringe alle Rückfragen und triff gute Defaults.
@@ -30,7 +37,7 @@ Diese Skills müssen installiert sein — fehlt einer, gib dem User den Install-
 | User hat Referenz-Site/Screenshots | **hallmark `study`** VOR dem Build (Design-DNA extrahieren) |
 | Build fertig | **hallmark `audit`** als Quality-Gate (immer), Top-3-Findings fixen |
 | Bestehende Seite verbessern statt Neubau | **redesign-existing-projects** (KEIN Neubau; an die bestehenden Designvorgaben der Seite halten) |
-| Scroll-Kino / „durch eine Welt fliegen" gewünscht | **scroll-world** (Methode: Szenen-Stills → Kamera-Clips → Scrub-Engine). Die Medien kommen vom Anbieter, der da ist: Higgsfield CLI direkt (wie im Skill beschrieben) ODER **fal.ai via media-gen** (Stills: nano-banana-2, Clips: Seedance image-to-video) — die Scrub-Engine ist anbieterunabhängig. GAR keine Medienquelle → Scroll-Erlebnis mit GSAP ScrollTrigger + CSS/Canvas bauen |
+| Scroll-Kino / „durch eine Welt fliegen" gewünscht | **scroll-world** (Methode: Szenen-Stills → Kamera-Clips → Scrub-Engine). Die Medien kommen vom Anbieter, der da ist: **Higgsfield CLI vorhanden → dem scroll-world-Skill wörtlich folgen** · sonst **fal.ai oder jeder andere Provider via media-gen** („scroll-world mit JEDEM Media-Provider" dort: Bildmodell + startbild-fähiges Image-to-Video-Modell reicht, Architektur A) — Methode und Scrub-Engine sind anbieterunabhängig. GAR keine Medienquelle → Scroll-Erlebnis mit GSAP ScrollTrigger + CSS/Canvas bauen |
 | User bringt eine Komponente von 21st.dev oder React Bits (AI-Prompt oder Code) | Komponente einbauen und **an den Design-Brief anpassen** (Farben, Typo, Spacing der Seite — nie den fremden Stil 1:1 stehen lassen) |
 | Bilder/Videos nötig | **media-gen** (erkennt selbst: fal.ai / Higgsfield / Stock; optional — ohne Medienquelle einfach Stock oder rein typografisch/CSS arbeiten) |
 
