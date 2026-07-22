@@ -1,9 +1,9 @@
 ---
-name: niklas-website-builder
-description: Guided workflow to build beautiful, converting websites with AI — orchestrates taste-skill (design), hallmark (study/audit), scroll-world (scroll-cinema) and media-gen (images/video via fal.ai, Higgsfield or stock). Use when the user wants to build or redesign a website/landing page, especially "baue mir eine Website", "redesigne meine Seite", or invokes niklas-website-builder (or "sitecraft") by name. Starts with a short interview (skippable), plans with the user, then builds in one high-quality pass.
+name: kimi-website-builder
+description: Guided workflow to build beautiful, converting websites with AI — orchestrates taste-skill (design), hallmark (study/audit), scroll-world (scroll-cinema) and media-gen (images/video via fal.ai, Higgsfield or stock). Use when the user wants to build or redesign a website/landing page, especially "baue mir eine Website", "redesigne meine Seite", or invokes kimi-website-builder (or "sitecraft") by name. Starts with a short interview (skippable), plans with the user, then builds in one high-quality pass.
 ---
 
-# niklas-website-builder — Wunderschöne UND konvertierende Websites, geführt
+# kimi-website-builder — Wunderschöne UND konvertierende Websites, geführt
 
 **Agent-Kompatibilität:** Dieser Skill ist für jeden SKILL.md-kompatiblen Agenten geschrieben —
 Kimi Code, Claude Code, Cursor, … Nutze die Werkzeuge, die DEIN Harness hat: gibt es ein

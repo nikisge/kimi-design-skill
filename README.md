@@ -1,4 +1,4 @@
-# Niklas Website Builder
+# Kimi Website Builder
 
 Ein geführter Website-Workflow für KI-Coding-Agents (Kimi Code, Claude Code, Cursor — alles,
 was `SKILL.md` versteht): **Interview → Design-Brief → One-Shot-Build → Medien → Quality-Gate.**
@@ -24,7 +24,7 @@ npx skills add oso95/scroll-world        # Scroll-Kino: "durch eine Welt fliegen
 
 Im Projektordner einfach:
 
-> **„Nutze niklas-website-builder — baue mir eine Website für …"**
+> **„Nutze kimi-website-builder — baue mir eine Website für …"**
 
 Der Skill führt dich durch ein kurzes Interview (überspringbar mit „quick mode"), zeigt dir
 einen Design-Brief, baut die komplette Seite in einem hochwertigen Durchgang und prüft sie
@@ -34,7 +34,7 @@ am Ende mit einem Design-Audit.
 
 | Skill | Aufgabe |
 |---|---|
-| `niklas-website-builder/` | Der Orchestrator — führt durch den ganzen Prozess |
+| `kimi-website-builder/` | Der Orchestrator — führt durch den ganzen Prozess |
 | `media-gen/` | Bilder & Videos generieren, provider-agnostisch (fal.ai / Higgsfield / Stock) |
 
 ## Medien (optional)
